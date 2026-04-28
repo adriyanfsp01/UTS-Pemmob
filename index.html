@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AF Garage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- jQuery Mobile -->
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+  <style>
+    body { font-family: Arial; }
+
+    .header-custom {
+      background:#111 !important;
+      color:white !important;
+    }
+
+    .card {
+      background:white;
+      padding:15px;
+      margin:10px 0;
+      border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+      background:#e63946 !important;
+      color:white !important;
+    }
+
+    .menu-link {
+      display:block;
+      padding:10px;
+      border-bottom:1px solid #ccc;
+      text-decoration:none;
+      color:black;
+    }
+
+    .custom-popup {
+      border-radius:12px !important;
+      animation:zoom 0.3s;
+    }
+
+    @keyframes zoom {
+      from {transform:scale(0.7);opacity:0;}
+      to {transform:scale(1);opacity:1;}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= HOME ================= -->
+<div data-role="page" id="home">
+
+  <div data-role="panel" id="menu">
+    <h3>🚗 Menu</h3>
+    <a href="#home" class="menu-link">🏠 Home</a>
+    <a href="#layanan" class="menu-link">🔧 Layanan</a>
+    <a href="#harga" class="menu-link">💰 Harga</a>
+    <a href="#booking" class="menu-link">📅 Booking</a>
+    <a href="#riwayat" class="menu-link">📜 Riwayat</a>
+    <a href="#galeri" class="menu-link">🖼️ Galeri</a>
+    <a href="#kontak" class="menu-link">📞 Kontak</a>
+    <a href="#tentang" class="menu-link">ℹ️ Tentang</a>
+  </div>
+
+  <div data-role="header" class="header-custom">
+    <a href="#menu">Menu</a>
+    <h1>AF Garage</h1>
+  </div>
+
+  <div data-role="content">
+    <div class="card">
+      <h2>ADRIYAN FIROOS SYAHPUTRA</h2>
+      <p>NPM: 24120022</p>
+    </div>
+
+    <a href="#booking" data-role="button" class="btn-primary">Booking Sekarang</a>
+  </div>
+</div>
+
+<!-- ================= LAYANAN ================= -->
+<div data-role="page" id="layanan">
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Layanan</h1>
+  </div>
+  <div data-role="content">
+    <div data-role="collapsible"><h3>Servis Mesin</h3><p>Perbaikan mesin</p></div>
+    <div data-role="collapsible"><h3>Ganti Oli</h3><p>Oli terbaik</p></div>
+    <div data-role="collapsible"><h3>Cuci Motor</h3><p>Basic & Premium</p></div>
+  </div>
+</div>
+
+<!-- ================= HARGA ================= -->
+<div data-role="page" id="harga">
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Harga</h1>
+  </div>
+  <div data-role="content">
+    <ul data-role="listview">
+      <li>Servis - Rp150.000</li>
+      <li>Oli - Rp50.000</li>
+      <li>Cuci - Rp30.000</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= BOOKING ================= -->
+<div data-role="page" id="booking">
+
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Booking</h1>
+  </div>
+
+  <div data-role="content">
+
+    <div class="card">
+      <form id="formBooking">
+
+        <label>Nama:</label>
+        <input type="text" name="nama" required>
+
+        <label>Tanggal:</label>
+        <input type="date" name="tanggal" required>
+
+        <fieldset data-role="controlgroup">
+          <legend>Kendaraan:</legend>
+          <input type="radio" name="kendaraan" value="Motor" id="m1" required>
+          <label for="m1">Motor</label>
+
+          <input type="radio" name="kendaraan" value="Mobil" id="m2">
+          <label for="m2">Mobil</label>
+        </fieldset>
+
+        <fieldset data-role="controlgroup">
+          <legend>Layanan:</legend>
+
+          <input type="checkbox" name="layanan" value="Servis" data-harga="150000" id="c1">
+          <label for="c1">Servis (150K)</label>
+
+          <input type="checkbox" name="layanan" value="Oli" data-harga="50000" id="c2">
+          <label for="c2">Oli (50K)</label>
+
+          <input type="checkbox" name="layanan" value="Cuci" data-harga="30000" id="c3">
+          <label for="c3">Cuci (30K)</label>
+        </fieldset>
+
+        <h3>Total: Rp <span id="totalHarga">0</span></h3>
+
+        <button class="btn-primary">Kirim</button>
+
+      </form>
+
+      <div id="loading" style="display:none;text-align:center;">
+        <h3>⏳ Mengirim...</h3>
+      </div>
+    </div>
+
+    <!-- INVOICE -->
+    <div data-role="popup" id="popupInvoice" class="custom-popup">
+      <div style="padding:20px;">
+        <h3>🧾 Invoice</h3>
+        <p id="invNama"></p>
+        <p id="invTanggal"></p>
+        <p id="invKendaraan"></p>
+        <p id="invLayanan"></p>
+        <h3 id="invTotal"></h3>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= RIWAYAT ================= -->
+<div data-role="page" id="riwayat">
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Riwayat</h1>
+  </div>
+  <div data-role="content">
+    <ul id="listBooking" data-role="listview"></ul>
+  </div>
+</div>
+
+<!-- ================= GALERI ================= -->
+<div data-role="page" id="galeri">
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Galeri</h1>
+  </div>
+  <div data-role="content">
+    <img src="Bengkel.jpg" width="100%">
+  </div>
+</div>
+
+<!-- ================= KONTAK ================= -->
+<div data-role="page" id="kontak">
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Kontak</h1>
+  </div>
+  <div data-role="content">
+    <p>📍 Sidoarjo</p>
+    <p>📞 08123456789</p>
+  </div>
+</div>
+
+<!-- ================= TENTANG ================= -->
+<div data-role="page" id="tentang">
+  <div data-role="header" class="header-custom">
+    <a href="#home">Back</a>
+    <h1>Tentang</h1>
+  </div>
+  <div data-role="content">
+    <p>AF Garage merupakan bengkel otomotif yang menyediakan layanan pemeliharaan mobil (pemmob) secara menyeluruh dan profesional. Pemmob di AF Garage mencakup berbagai jenis perawatan rutin maupun perbaikan kendaraan, mulai dari servis ringan seperti penggantian oli, pengecekan filter udara, hingga servis berat seperti perbaikan mesin, sistem transmisi, dan kelistrikan mobil.
+
+Bengkel ini mengutamakan kualitas pelayanan dengan didukung oleh teknisi yang berpengalaman serta penggunaan alat yang modern dan sesuai standar industri otomotif. Setiap kendaraan yang masuk akan melalui proses pemeriksaan menyeluruh untuk memastikan kondisi mobil tetap optimal dan aman digunakan. Selain itu, AF Garage juga memberikan konsultasi kepada pelanggan terkait kondisi kendaraan serta rekomendasi perawatan yang tepat.
+
+Keunggulan dari pemmob di AF Garage adalah pelayanan yang cepat, harga yang kompetitif, serta transparansi dalam proses pengerjaan. Pelanggan dapat mengetahui secara jelas bagian apa saja yang diperbaiki atau diganti, sehingga meningkatkan kepercayaan terhadap bengkel. Dengan adanya layanan ini, AF Garage menjadi solusi yang tepat bagi pemilik kendaraan yang ingin menjaga performa mobil tetap prima dan tahan lama.</p>
+  </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+// HITUNG TOTAL
+$(document).on("change","input[name=layanan]",function(){
+  let total = 0;
+  $("input[name=layanan]:checked").each(function(){
+    total += parseInt($(this).data("harga"));
+  });
+  $("#totalHarga").text(total.toLocaleString());
+});
+
+// SUBMIT
+$(document).on("submit","#formBooking",function(e){
+  e.preventDefault();
+
+  let nama = $("[name=nama]").val();
+  let tanggal = $("[name=tanggal]").val();
+  let kendaraan = $("[name=kendaraan]:checked").val();
+
+  let layanan = [];
+  let total = 0;
+
+  $("input[name=layanan]:checked").each(function(){
+    layanan.push($(this).val());
+    total += parseInt($(this).data("harga"));
+  });
+
+  if(layanan.length==0){
+    alert("Pilih layanan!");
+    return;
+  }
+
+  $("#loading").show();
+
+  setTimeout(function(){
+
+    let data = JSON.parse(localStorage.getItem("booking")) || [];
+
+    data.push({nama,tanggal,kendaraan,layanan:layanan.join(", "),total});
+    localStorage.setItem("booking",JSON.stringify(data));
+
+    $("#loading").hide();
+
+    $("#invNama").text("Nama: "+nama);
+    $("#invTanggal").text("Tanggal: "+tanggal);
+    $("#invKendaraan").text("Kendaraan: "+kendaraan);
+    $("#invLayanan").text("Layanan: "+layanan.join(", "));
+    $("#invTotal").text("Total: Rp "+total.toLocaleString());
+
+    $("#popupInvoice").popup("open");
+
+    $("#formBooking")[0].reset();
+    $("#totalHarga").text("0");
+
+  },1500);
+});
+
+// RIWAYAT
+$(document).on("pageshow","#riwayat",function(){
+  let data = JSON.parse(localStorage.getItem("booking")) || [];
+  let html="";
+
+  data.forEach(function(d){
+    html += `
+    <li>
+      <h3>${d.nama}</h3>
+      <p>${d.tanggal}</p>
+      <p>${d.kendaraan}</p>
+      <p>${d.layanan}</p>
+      <p><b>Rp ${d.total.toLocaleString()}</b></p>
+    </li>`;
+  });
+
+  $("#listBooking").html(html).listview("refresh");
+});
+
+</script>
+
+</body>
+</html>
